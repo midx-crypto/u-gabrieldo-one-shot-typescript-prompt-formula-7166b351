@@ -34,5 +34,10 @@ const FORMULA =
   'Variants: swap {STACK} for any framework; add {EXTRA_RULES} for auth, payments, or offline mode. ' +
   'If a requirement is ambiguous, state your assumption in one line and keep building.';
 
+if (FORMULA.length < 1 || FORMULA.length > 1000 || FORMULA.trim().length === 0) {
+  console.error(`entry text ${FORMULA.length} chars is outside the 1-1000 char gate`);
+  process.exit(1);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), FORMULA, 'utf8');
